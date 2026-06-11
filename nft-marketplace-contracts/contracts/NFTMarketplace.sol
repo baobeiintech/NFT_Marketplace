@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >= 0.7.0 < 0.9.0;
-
+    
 import "@openzeppelin/contracts/utils/Counters.sol";
-import "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
+import "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol"; 
 import "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 
 contract NFTMarketplace is ERC721URIStorage {
@@ -19,6 +19,7 @@ contract NFTMarketplace is ERC721URIStorage {
     struct MarketItem {
         uint256 tokenId;
         address payable seller;
+        
         address payable owner;
         uint256 price;
         bool sold;
@@ -38,7 +39,7 @@ contract NFTMarketplace is ERC721URIStorage {
     }
 
     constructor() ERC721("NFT Metaverse Token", "MyNFT") {
-        owner = payable(msg.sender); // <-- FIX: assign owner
+        owner = payable(msg.sender);
     }
 
     function updateListingPrice(uint256 _listingPrice) public payable onlyOwner {
@@ -77,7 +78,6 @@ contract NFTMarketplace is ERC721URIStorage {
         emit idMarketItemCreated(tokenId, msg.sender, address(this), price, false);
     }
 
-    // Rename to resellToken (lowercase s) to match frontend naming convention
     function resellToken(uint256 tokenId, uint256 price) public payable {
         require(idMarketItem[tokenId].owner == msg.sender, "Only item owner can perform this operation");
         require(msg.value == listingPrice, "Price must be equal to listing price");

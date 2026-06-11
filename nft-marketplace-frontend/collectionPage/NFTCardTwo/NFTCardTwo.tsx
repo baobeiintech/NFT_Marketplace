@@ -47,12 +47,14 @@ const NFTCardTwo: React.FC<NFTCardTwoProps> = ({ NFTData }) => {
                         </div>
 
                         <div className={Style.NFTCardTwo_box_img}>
-                            <Image
-                                src={el.image}
-                                alt="NFT"
-                                fill
-                                className={Style.NFTCardTwo_box_img_img}
-                            />
+                            {el.image ? (
+                                <Image
+                                    src={el.image}
+                                    alt="NFT"
+                                    fill
+                                    className={Style.NFTCardTwo_box_img_img}
+                                />
+                            ) : null}
                         </div>
 
                         <div className={Style.NFTCardTwo_box_info}>

@@ -12,91 +12,74 @@ import Style from "./FollowerTab.module.css";
 import FollowerTabCard from "./FollowerTabCard/FollowerTabCard";
 import images from '../../img';
 
-const FollowerTab = () => {
-    const CardArray = [
-        {
-            background: images.creatorbackground1,
-            user: images.user1,
-        },
-        {
-            background: images.creatorbackground2,
-            user: images.user2,
-        },
-        {
-            background: images.creatorbackground3,
-            user: images.user3,
-        },
-        {
-            background: images.creatorbackground4,
-            user: images.user4,
-        },
-        {
-            background: images.creatorbackground5,
-            user: images.user5,
-        },
-        {
-            background: images.creatorbackground6,
-            user: images.user6,
-        },
-        {
-            background: images.creatorbackground7,
-            user: images.user7,
-        },
-        {
-            background: images.creatorbackground8,
-            user: images.user8,
-        },
-    ];
+interface FollowerTabProps {
+    TopCreator: any
+}
+
+const FollowerTab: React.FC<FollowerTabProps> = ({TopCreator}) => {
+
     const FollowingArray = [
         {
             background: images.creatorbackground5,
             user: images.user5,
+            seller: "0x92873aai212inao1no09384oj8u23"
         },
         {
             background: images.creatorbackground6,
             user: images.user6,
+            seller: "0x92873aai212inao1no09384oj8u23"
         },
         {
             background: images.creatorbackground1,
             user: images.user1,
+            seller: "0x92873aai212inao1no09384oj8u23"
         },
         {
             background: images.creatorbackground2,
             user: images.user2,
+            seller: "0x92873aai212inao1no09384oj8u23"
         },
         {
             background: images.creatorbackground4,
             user: images.user4,
+            seller: "0x92873aai212inao1no09384oj8u23"
         },
                 {
             background: images.creatorbackground3,
             user: images.user3,
+            seller: "0x92873aai212inao1no09384oj8u23"
         },
     ];
     const NewsArray = [
         {
             background: images.creatorbackground6,
             user: images.user6,
+            seller: "0x7923iy2n392nv3usu9823823aa23o"
         },
         {
             background: images.creatorbackground7,
             user: images.user7,
+            seller: "0x7923iy2n392nv3usu9823823aa23o"
         },
         {
             background: images.creatorbackground8,
             user: images.user8,
+            seller: "0x7923iy2n392nv3usu9823823aa23o"
         },
         {
             background: images.creatorbackground1,
             user: images.user1,
+            seller: "0x7923iy2n392nv3usu9823823aa23o"
         },
         {
             background: images.creatorbackground2,
             user: images.user2,
+            seller: "0x7923iy2n392nv3usu9823823aa23o"
         },
         {
             background: images.creatorbackground4,
             user: images.user4,
+            seller: "0x7923iy2n392nv3usu9823823aa23o"
         },
     ];
 
@@ -146,7 +129,7 @@ const FollowerTab = () => {
 
             {popular && (
                 <div className={Style.followerTab_box}>
-                    {CardArray.map((el, i) => (
+                    {TopCreator.map((el: any, i: any) => (
                         <FollowerTabCard key={i + 1} i={i} el={el} />
                     ))}
                 </div>

@@ -29,7 +29,7 @@ const FollowerTabCard: React.FC<FollowerTabCardProps> = ({ i, el }) => {
                     </div>
                     <Image
                         className={Style.FollowerTabCard_box_img_img}
-                        src={el.background}
+                        src={el.background || images.creatorbackground1}
                         alt="profile braground"
                         width={500}
                         height={300}
@@ -43,19 +43,19 @@ const FollowerTabCard: React.FC<FollowerTabCardProps> = ({ i, el }) => {
                         alt="profile picture"
                         width={50}
                         height={50}
-                        src={el.user}
+                        src={el.user || images.user1}
                     />
                 </div>
 
                 <div className={Style.FollowerTabCard_box_info}>
                     <div className={Style.FollowerTabCard_box_info_name}>
                         <h4>
-                            Giada Mann{""}{" "}
+                            {el.seller?.slice(0, 9)}{""}{" "}
                             <span>
                                 <MdVerified />
                             </span>
                         </h4>
-                        <p>12.321 ETH</p>
+                        <p>{typeof el.total === "number" ? el.total.toFixed(2) : "0.00"} ETH</p>
                     </div>
 
                     <div className={Style.FollowerTabCard_box_info_following}>
@@ -76,4 +76,4 @@ const FollowerTabCard: React.FC<FollowerTabCardProps> = ({ i, el }) => {
     )
 }
 
-export default FollowerTabCard
+export default FollowerTabCard;

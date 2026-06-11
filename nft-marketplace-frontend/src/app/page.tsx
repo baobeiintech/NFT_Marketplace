@@ -20,33 +20,53 @@ import {
     Brand,
     Video
 } from "../../components/componentsindex";
+
+import { getTopCreators } from "../../TopCreators/TopCreators";
+
+// IMPORT SMART CONTRACT
 import { NFTMarketplaceContext } from "../../context/NFTMarketplaceContext";
 
 export default function Home() {
 
-    const { checkWalletConnection } = useContext(NFTMarketplaceContext);
-    const { fetchNFTs } = useContext(NFTMarketplaceContext);
+    const { checkWalletConnection, fetchNFTs, isConnected, contract, account } = useContext(NFTMarketplaceContext);
     const [nfts, setNfts] = useState<any[]>([]);
     const [nftsCopy, setNftsCopy] = useState<any[]>([]);
 
+    // CREATOR LIST
+    const [creators, setCreators] = useState<{ seller: string; total: number }[]>([]);
+    useEffect(() => {
+        const creatorsData = nfts.map(nft => ({
+            seller: nft.seller,
+            price: Number(nft.price) || 0
+        }));
+
+        setCreators(getTopCreators(creatorsData));
+        console.log(getTopCreators(creatorsData));
+    }, [nfts]);
+
     useEffect(() => {
         checkWalletConnection();
-        fetchNFTs().then((item: any) => {
-            if (item && Array.isArray(item)) {
-                setNfts([...item].reverse());
-                setNftsCopy(item);
-                console.log(item);
-            } else {
+    }, []);
+
+    useEffect(() => {
+        if (contract && account) {
+            fetchNFTs().then((item: any) => {
+                if (item && Array.isArray(item)) {
+                    setNfts([...item].reverse());
+                    setNftsCopy(item);
+                    console.log(item);
+                } else {
+                    setNfts([]);
+                    setNftsCopy([]);
+                    console.warn("fetchNFTs returned undefined or not an array");
+                }
+            }).catch((error) => {
+                console.error("fetchNFTs error:", error);
                 setNfts([]);
                 setNftsCopy([]);
-                console.warn("fetchNFTs returned undefined or not an array");
-            }
-        }).catch((error) => {
-            console.error("fetchNFTs error:", error);
-            setNfts([]);
-            setNftsCopy([]);
-        });
-    }, []);
+            });
+        }
+    }, [contract, account]);
     return (
         <div className={Style.homePage}>
             <HeroSection />
@@ -58,7 +78,7 @@ export default function Home() {
             />
             <AudioLive />
 
-            <FollowerTab />
+            <FollowerTab TopCreator={creators} />
             <Title
                 heading="Explore NFTs Video"
                 paragraph="Click on play icon & enjoy NFTs Video."
@@ -74,7 +94,7 @@ export default function Home() {
                 paragraph="Discover the most outstanding NFTs in all topics of life."
             />
             <Filter />
-            <NFTCard NFTData={nfts}/>
+            <NFTCard NFTData={nfts} />
             <Title
                 heading="Browse by category"
                 paragraph="Explore the NFTs in the most featured categories."

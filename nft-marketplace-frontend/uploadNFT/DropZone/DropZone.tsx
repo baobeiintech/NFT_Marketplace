@@ -15,10 +15,7 @@ interface DropZoneProps {
     name: any,
     website: any,
     description: any,
-    royalties: any,
-    fileSize: any,
     category: any,
-    properties: any,
     uploadToIPFS: any,
     setImage: any
 }
@@ -30,10 +27,7 @@ const DropZone: React.FC<DropZoneProps> = ({
     name,
     website,
     description,
-    royalties,
-    fileSize,
     category,
-    properties,
     uploadToIPFS,
     setImage
 }) => {
@@ -115,18 +109,6 @@ const DropZone: React.FC<DropZoneProps> = ({
                             </div>
 
                             <div className={Style.DropZone_box_aside_box_preview_three}>
-                                <p>
-                                    <span>Royalties</span>
-                                    {royalties || ""}
-                                </p>
-                                <p>
-                                    <span>FileSize</span>
-                                    {fileSize || ""}
-                                </p>
-                                <p>
-                                    <span>Properties</span>
-                                    {properties || ""}
-                                </p>
                                 <p>
                                     <span>Category</span>
                                     {category || ""}

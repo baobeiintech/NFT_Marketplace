@@ -27,18 +27,6 @@ const Discover = () => {
     {
       name: "Upload NFT",
       link: "uploadNFT",
-    },
-    {
-      name: "Account Setting",
-      link: "account-setting"
-    },
-    {
-      name: "Connect Wallet",
-      link: "connect-wallet"
-    },
-    {
-      name: "Blog",
-      link: "blog"
     }
   ]
   return (

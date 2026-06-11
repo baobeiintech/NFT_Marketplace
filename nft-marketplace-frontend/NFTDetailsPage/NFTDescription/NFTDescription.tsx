@@ -256,7 +256,7 @@ const NFTDescription: React.FC<NFTDescriptionProps> = ({ nft }) => {
                             >
                                 <small>Current Bid</small>
                                 <p>
-                                    {nft.price} ETH <span>( ≈ $3,221.22)</span>
+                                    {nft.price} ETH
                                 </p>
                             </div>
 
@@ -284,12 +284,6 @@ const NFTDescription: React.FC<NFTDescriptionProps> = ({ nft }) => {
                                     classStyle={Style.button}
                                 />
                             )}
-                            <Button
-                                icon=<FaWallet />
-                                btnName="Place a bid"
-                                handleClick={() => { }}
-                                classStyle={Style.button}
-                            />
                             <Button
                                 icon=<FaPercentage />
                                 btnName="Make offer"

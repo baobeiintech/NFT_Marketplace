@@ -26,10 +26,7 @@ const UploadNFT: React.FC<UploadNFTProps> = ({ uploadToIPFS, createNFT }) => {
     const [name, setName] = useState("");
     const [website, setWebsite] = useState("");
     const [description, setDescription] = useState("");
-    const [royalties, setRoyalties] = useState("");
-    const [fileSize, setFileSize] = useState("");
     const [category, setCategory] = useState("");
-    const [properties, setProperties] = useState("");
     const [image, setImage] = useState(null);
 
     const router = useRouter();
@@ -69,10 +66,7 @@ const UploadNFT: React.FC<UploadNFTProps> = ({ uploadToIPFS, createNFT }) => {
                 name={name}
                 website={website}
                 description={description}
-                royalties={royalties}
-                fileSize={fileSize}
                 category={category}
-                properties={properties}
                 setImage={setImage}
                 uploadToIPFS={uploadToIPFS}
             />
@@ -160,45 +154,6 @@ const UploadNFT: React.FC<UploadNFTProps> = ({ uploadToIPFS, createNFT }) => {
                 </div>
 
                 <div className={formStyle.Form_box_input_social}>
-                    <div className={formStyle.Form_box_input}>
-                        <label htmlFor="Royalties">Royalties</label>
-                        <div className={formStyle.Form_box_input_box}>
-                            <div className={formStyle.Form_box_input_box_icon}>
-                                <FaPercent />
-                            </div>
-                            <input
-                                type="text"
-                                placeholder="20%"
-                                onChange={(e) => setRoyalties(e.target.value)}
-                            />
-                        </div>
-                    </div>
-                    <div className={formStyle.Form_box_input}>
-                        <label htmlFor="size">Size</label>
-                        <div className={formStyle.Form_box_input_box}>
-                            <div className={formStyle.Form_box_input_box_icon}>
-                                <MdOutlineAttachFile />
-                            </div>
-                            <input
-                                type="text"
-                                placeholder="165MB"
-                                onChange={(e) => setFileSize(e.target.value)}
-                            />
-                        </div>
-                    </div>
-                    <div className={formStyle.Form_box_input}>
-                        <label htmlFor="Propertie">Propertie</label>
-                        <div className={formStyle.Form_box_input_box}>
-                            <div className={formStyle.Form_box_input_box_icon}>
-                                <AiTwotonePropertySafety />
-                            </div>
-                            <input
-                                type="text"
-                                placeholder="Propertie"
-                                onChange={(e) => setProperties(e.target.value)}
-                            />
-                        </div>
-                    </div>
 
                     <div className={formStyle.Form_box_input}>
                         <label htmlFor="Price">Price</label>
